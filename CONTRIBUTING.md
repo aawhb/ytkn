@@ -1,29 +1,25 @@
 # Contributing
 
-Thanks for helping improve YT Knowledge Notes.
-
 ## Development
 
+Use Node.js 24 to match CI. From the repository root, install the locked dependencies and start the build watcher.
+
 ```bash
-npm install
-npm run lint:full
-npm run typecheck
-npm run test:run
-npm run build
+npm ci
+npm run dev
 ```
 
-Use `npm run dev` for esbuild watch mode during local plugin development. To copy built files into a vault, set `OBSIDIAN_VAULT_PATH` in `.env` and run `npm run sync`.
+To try changes in Obsidian, set `OBSIDIAN_VAULT_PATH` to the root of a development vault in `.env` before starting the watcher. Each rebuild copies the plugin files into the vault. With the Obsidian CLI enabled, the default sync also reloads the enabled plugin. Run `npm run sync` to copy an existing build. [Example environment settings](.env.example)
 
-Use `npm run verify` to run the full local quality gate (lint, typecheck, tests, audit, build) before opening a PR or cutting a release.
-
-Use `npm run test:coverage` when adding tests or evaluating coverage gaps. Coverage thresholds should be introduced only after reviewing the current baseline.
+Run `npm run test:run` for tests or `npm run test:coverage` for coverage. Before opening a PR or cutting a release, run `npm run verify` for linting, type checking, tests, the dependency audit, and the production build.
 
 ## Maintenance conventions
 
 - Keep cleanup behavior-preserving unless the behavior change is intentional and tested.
 - Add or update focused tests before refactoring modules that lack direct coverage.
+- Review the current coverage baseline before introducing thresholds.
 - Do not rename persisted settings keys, manifest command IDs, provider/model IDs, CSS selectors, or generated note structures without an explicit migration plan.
-- Keep shared settings/modal labels, descriptions, placeholders, and option labels in `src/ui/shared/settingCopy.ts`.
+- Define generation options shared by settings and the Generate window in the [generation options schema](src/ui/shared/generationOptionsSchema.ts).
 - Keep comments that explain Obsidian quirks, provider limitations, migrations, cancellation semantics, or generated-note invariants; remove comments that only narrate the code.
 - Keep the plugin mobile-safe while `manifest.json` has `isDesktopOnly: false`; do not introduce Node or Electron-only APIs.
 - Check modal changes at desktop width and at 720 px or narrower by resizing the Obsidian window. Confirm labels wrap without clipping, rows stack, and every action remains keyboard reachable.

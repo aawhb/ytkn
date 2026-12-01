@@ -1,217 +1,127 @@
 # Using YT Knowledge Notes
 
-This guide explains how to choose the note you want, where it should go, and how videos, playlists, AI features, and transcripts work together.
-
 ## Defaults and one-time changes
 
-**Settings → YT Knowledge Notes** stores the choices you normally want. The generation window begins with those defaults, but changes made there apply only to that submission.
-
-Once a batch enters the queue, it keeps the choices it was submitted with. Changing plugin settings later does not change work that is already queued.
+Set your defaults in **Settings → YT Knowledge Notes**. Changes in the **Generate** window apply to that submission. Each queued run keeps the options in effect when you submitted it.
 
 ## Choose what to create
 
-The **Use AI**, **Generate note body**, and **Transcript in note** settings can be combined in several ways.
-
-| What you want | Settings to use |
+| What you want | Settings |
 | --- | --- |
-| Source and transcript note | Turn **Use AI** off. Choose **Readable** or **Timestamped** for the transcript. |
-| Full AI-assisted note | Turn **Use AI** and **Generate note body** on. Choose a built-in template or custom instructions. |
-| TL;DR callout, mind map, or quotes without a full AI body | Turn **Use AI** on and **Generate note body** off. Enable the individual AI sections you want. |
-| Metadata and source only | Turn **Use AI** off and set **Transcript in note** to **Off**. |
+| Source details and a transcript | Turn **AI** off. Set **Transcript in note** to **Readable** or **Timestamped**. |
+| A source note without captions | Turn **AI** off. Set **Transcript in note** to **Off**. |
+| An AI-written note body | Turn **AI** and **Generate note body** on. Choose a template or enter custom instructions. |
+| A TL;DR, mind map, or quotes without an AI-written body | Turn **AI** on and **Generate note body** off. Select the sections you want in **Quick setup**. |
 
-Every generated note keeps source details under plugin control. AI fills only the content that you request.
+AI needs a transcript even when **Transcript in note** is **Off**. To set up a model, see [AI providers and local models](providers.md).
 
 ## Choose where notes go
 
 ### Current note
 
-**Current note** replaces the current selection in an open Markdown note, or inserts at the cursor when nothing is selected.
+For a single URL, **Current note** replaces the selection or inserts at the cursor position you had when you opened **Generate**. Selecting a YouTube link before opening **Generate** also fills in the URL field.
 
-If that note changes while a run is waiting in the queue, the run stops instead of applying stale selection offsets. Start the run again to use the new selection or cursor.
-
-Use it when you are already writing and want to place the generated content at a specific location.
+If the note changes before the run starts, the plugin rejects the saved selection. Reopen **Generate** and submit the run with the new selection or cursor position. After a run has started, a failure or cancellation callout can remain in place of the selection. Check the note before retrying.
 
 ### Append to active note
 
-**Append to active note** adds the result to the end of the open note. It writes a note fragment instead of a second complete document:
-
-- existing note properties are left unchanged
-- the generated title starts at heading level 2
-- body headings move down one level
-- source information and enabled AI sections are still included
+**Append to active note** adds the result to the end of the note you started from after generation succeeds. The generated title uses a level-two heading and the body headings move down one level. Appending preserves the note’s properties and filename.
 
 ### Folder
 
-**Folder** creates one or more notes in the folder you choose. The folder is created automatically if it does not exist.
-
-This is the best destination for multiple URLs and playlists that create one note per video.
-
-When **Folder** is selected, **Open created note** opens the first generated note in a new tab as soon as it is created. This lets you watch progress while the plugin fills the note. It is off by default, and it opens only the first note for each batch, including multi-URL submissions and per-video playlists.
+Enter a **Destination folder**. The plugin creates it if needed. **Open created note** opens the first note in the batch in a new tab as soon as it is created. This is off by default.
 
 ### Note titles and filenames
 
-**Use source title as note name** is on by default.
+**Use source title as note name** is on by default. It names new files after the video, playlist, or channel. With a single URL and **Current note**, it can also rename the open note.
 
-- For a single video or a combined playlist using **Current note**, the plugin can rename the current note to the video or playlist title.
-- For **Folder**, created notes use the video or playlist title.
-- For a per-video playlist using **Current note**, the first video can rename the current note and later videos are created as adjacent notes with their video titles.
-- **Append to active note** does not rename the active note.
-- A multi-URL run targeting the current note does not rename it.
-
-Turn this setting off to keep the current filename. New single-video notes use a generic name, and per-video playlist notes use numbered playlist filenames.
+Turn it off to keep the current filename. New files then use names such as `Video Note` or `Playlist Note`. Individual notes from a playlist or channel use the collection title with a sequence number.
 
 ## Choose what the note contains
 
-The **General** tab controls the parts that the plugin adds around the main content.
+Use **Advanced settings → General** in the **Generate** window to adjust the layout for one submission.
 
 ### Media
 
-Choose **Video**, **Thumbnail**, or **Off** under **Media embed**.
-
-For a combined playlist note, video and thumbnail modes use the first playlist video when it is available.
+Set **Media embed** to **Video**, **Thumbnail**, or **Off**. Combined playlist and channel notes use the first available video for media.
 
 ### Note properties
 
-Turn **Include frontmatter** on to add Obsidian note properties in a YAML block.
-
-You can:
-
-- add your own tags
-- choose which source properties are included
-- add blank custom properties that you fill in after generation
-- keep a small property block that matches your vault conventions
-
-Open **Frontmatter properties** to search, toggle, and reorder built-in and custom properties. You can add custom names such as `topic`; YTKN adds each one as a blank YAML entry for you to fill in after generation. Video title, channel, URLs, IDs, and other built-in source details come from the plugin rather than the AI response.
+**Include frontmatter** adds YAML note properties. In plugin settings, open **Frontmatter properties** to select and reorder built-in properties or add blank fields such as `topic`. For a single submission, edit the property names in **Advanced settings → General**. Use **Frontmatter tags** to add tags separated by commas or spaces.
 
 ### Source information
 
-Use **Source metadata position** to place the video title, channel, and URL near the top or bottom of the note.
+Use **Source metadata position** to place the source details above or below the note body. The plugin adds those details from YouTube.
 
 ### Transcript
 
-**Transcript in note** has three choices:
+**Transcript in note** controls the transcript callout. Expand it to read the captions.
 
-- **Off** leaves transcript text out of the note.
-- **Readable** creates cleaned transcript paragraphs.
-- **Timestamped** adds timestamps to the cleaned transcript.
+- **Off** omits the callout.
+- **Readable** groups captions into paragraphs.
+- **Timestamped** adds a time to each paragraph. Keep **Link timestamps to YouTube** enabled to jump to that point in the video.
 
-Turn **Link timestamps to YouTube** on if you want timestamp links to open the video at that point.
-
-For transcript language:
-
-- **YouTube default** uses the first transcript YouTube exposes.
-- **Preferred language, then default** tries the requested language code first, then uses YouTube's default.
-
-Long transcripts appear in a collapsed callout so the note remains easy to navigate.
+Under **Transcript language**, **YouTube default** uses the first available track. With **Preferred language, then default**, enter a code such as `en` or `fr` under **Preferred language code**. The plugin uses YouTube’s default track if it finds no match.
 
 ## Shape AI-assisted notes
 
 ### Built-in templates
 
-Templates answer the question, “What do I want to get from this video?”
+With **Generate note body** enabled, set **AI instructions** to **Built-in template** and choose a **Content template**.
 
-| Template | Best for | Extra options |
+| Template | Use it for | Extra controls |
 | --- | --- | --- |
-| General knowledge note | A balanced note with takeaways, applications, and limits | None |
-| Study notes | Learning, review, and self-testing | Learner level |
-| Implementation note | Steps, tools, gotchas, and action items | None |
-| Deep dive | A durable reference note about an important concept | Audience level |
-| Full extract | Preserving claims, examples, numbers, and details | Extraction density |
-| Research dossier | Investigating a question and weighing evidence | Research inquiry and strictness |
-
-If a note is too broad, try **Deep dive** or **Research dossier**. If it is too detailed, try **General knowledge note**. For practical instructions, try **Implementation note**. For review and recall, try **Study notes**.
+| General knowledge note | Takeaways, applications, and limits | |
+| Study notes | Concepts, self-test questions, and facts to review | Learner level |
+| Implementation note | Steps, tools, code patterns, and pitfalls | |
+| Deep dive (topic reference) | A mental model and a reference for a topic | Audience level |
+| Full extract | A detailed record of claims, examples, sources, and numbers | Extraction density |
+| Research dossier | Claims and evidence for a specific question | Research inquiry (required), Evidence standard |
 
 ### Custom instructions
 
-Choose **Custom instructions** when none of the built-in templates match what you need.
-
-Describe the body you want the AI to write. The plugin still adds source details, media, note properties, enabled AI sections, and the transcript according to your other settings.
+Choose **Custom instructions** under **AI instructions** and describe the body you want. For example, ask for a short checklist of the steps the speaker demonstrates. The other settings still control where source details, media, and the transcript appear.
 
 ### Optional AI sections
 
-The following sections can be enabled independently:
-
-- **Add TL;DR callout** creates a brief TL;DR callout near the top of the note.
-- **Add mind map** creates a Mermaid mind map after the main body.
-- **Add memorable quotes** creates a quote section after the main body and mind map.
-
-The toggle tells the plugin to request, format, and place that section. If your custom instructions request similar content while its toggle is off, the plugin leaves that content as part of the ordinary AI-written body.
-
-If the model misses an enabled section, the plugin preserves useful output and adds a warning instead of silently discarding content.
+In **Quick setup**, choose **TL;DR** for a callout near the top, **Mind Map** for a Mermaid diagram, or **Memorable Quotes** for a quote section. In plugin settings, these choices are grouped under **Additional sections**. Check generated quotes against the source before reusing them.
 
 ## Generate notes from multiple URLs
 
-Paste multiple URLs using lines, spaces, or commas.
+Separate links with spaces, line breaks, or commas. The plugin removes exact duplicate URLs. One unsupported link blocks the whole submission until you correct or remove it.
 
-For each submission:
-
-- duplicate URLs are removed
-- one invalid URL stops the submission before it enters the queue
-- every URL uses the same choices from the generation window
-- a new submission waits if another batch is already running
-
-When multiple URLs target **Current note** or **Append to active note**, results are added in order to the same note. The note is not renamed during a multi-URL run.
-
-A single per-video playlist can use **Current note**. The first video uses the current note, and later videos are created as adjacent notes.
-
-**Append to active note** is not supported for per-video playlists. When one submission contains multiple URLs, a per-video playlist also cannot target **Current note**. Use **Folder**, choose **One combined note**, or submit the playlist separately.
+All URLs in a submission share the same settings. **Current note** and **Append to active note** both append multiple results in order without renaming the note. Use **Folder** if any playlist or channel uses **One note per video**.
 
 ## Generate notes from playlists
 
-**Playlist and channel output** has two choices:
+**Playlist and channel output** applies to both playlists and channels. A video link with a `list` parameter imports the playlist. Remove that parameter to import just the video.
 
-- **One note per video** creates one note for each playlist video.
-- **One combined note** creates one note for the whole playlist.
+| Output | Folder | Current note | Append to active note |
+| --- | --- | --- | --- |
+| **One note per video** | Saves each video as a separate note | For a single playlist or channel URL, reserves the current note for the first video and saves the rest beside it | Unavailable |
+| **One combined note** | Saves one file for the playlist or channel | For a single URL, replaces the selection or inserts at the cursor | Appends one section |
 
-Both choices support AI-assisted, transcript-only, and metadata-only notes.
-
-With **One note per video** and **Current note**, the first video uses the current note and the remaining videos become adjacent notes. With **One note per video** and **Folder**, every video becomes a note in the chosen folder. **Append to active note** is available only with **One combined note**.
-
-Under **When a transcript can't be fetched**, choose whether the plugin should:
-
-- **Skip and keep going** with the rest of the playlist
-- **Stop the whole run**
-
-Combined playlist notes can be large. A lighter template, a faster model, or transcript-only output can make long playlists easier to process.
+Under **When a transcript can't be fetched**, choose **Skip video and continue** or **Stop current run** for the playlist or channel. A later URL in the queue can still run. Use source-only output if you need an entry for a video without captions.
 
 ## Generate notes from channels
 
-Paste a channel URL using a handle (`youtube.com/@handle`), channel ID (`youtube.com/channel/UC…`), or legacy `/c/` or `/user/` URL. Links from the channel's Home, About, and Community pages are accepted, and links ending in `/videos`, `/shorts`, or `/streams` are also supported. Channel-level Playlists, Podcasts, and Releases tabs are not imported; paste an individual playlist URL instead.
+Paste the channel’s full URL from YouTube. Channel ID URLs and older `/c/` or `/user/` links also work. To import a playlist from the channel’s Playlists, Podcasts, or Releases tab, open the playlist and copy its link.
 
-For each channel run, choose one or more content types:
+Under **Channel**, choose **Videos**, **Shorts**, and **Streams** as needed. **Streams** imports completed replays. A single URL ending in `/videos`, `/shorts`, or `/streams` preselects that type.
 
-- **Videos** processes the channel's Videos tab.
-- **Shorts** processes the channel's Shorts tab through the same transcript pipeline as other videos.
-- **Stream replays** processes completed streams. Active and upcoming streams are skipped because they do not have a stable final transcript.
-
-The item limit applies separately to every selected type. For example, a limit of 10 with Videos and Shorts selected processes up to 10 of each. Choose **All available** to remove the plugin's channel item limit. Large or unlimited channel runs can require many YouTube and AI requests.
-
-An explicit `/videos`, `/shorts`, or `/streams` link initially selects that content type. A bare channel URL uses the saved channel-content defaults. **Playlist and channel output** still controls whether the result is one note per video or one combined channel note.
+**Items per selected type** defaults to **Latest** with 10 items per type. For example, a limit of 10 with Videos and Shorts selected fetches up to 10 of each. **All available** processes everything YouTube exposes for the selected types.
 
 ## Use the queue
 
-Each submission becomes a batch in the queue. A batch can contain one URL, several URLs, a playlist, or a channel.
+Each submission becomes a batch, with one run per URL. The queue processes runs in order. Open **Manage queue** from the command palette or the status bar while work is active. **Recent results** shows completed, skipped, failed, and canceled runs.
 
-Use **Manage queue** to see:
+Use **Cancel** beside a run to stop it or remove it from the queue. **Cancel all runs** stops the active run and removes waiting runs. Reloading the plugin clears the queue and recent results. Completed notes and saved reports stay in the vault.
 
-- the item currently running
-- work waiting to start
-- recent completed, skipped, failed, and canceled results
-
-The status bar also shows active work. Select it to open the queue manager.
-
-Use **Cancel all queued** to stop waiting work and cancel the active run. Notes that already finished are kept. The plugin stops waiting for canceled AI requests, but a local server or remote service may continue processing a request that it already received.
+To retry, read the failure reason in **Recent results** or the report, then resubmit the affected URLs. See [Troubleshooting](troubleshooting.md).
 
 ## Run reports
 
-Turn **Include report** on to record what happened in a batch.
+With **Include report** enabled, expand the **Report** callout after the batch finishes to see outcomes, saved note paths, transcript languages, and any warnings or failure reasons. Playlists and channels can list results by video.
 
-A report can show:
-
-- completed, skipped, failed, and canceled results
-- paths to generated notes
-- transcript languages
-- warnings and failure reasons
-- results for individual videos inside a playlist
-
-Choose **First generated note** to append the report to the first generated note, or **Separate report note** to create another file beside the generated notes.
+- **First generated note** appends the report to the first available output note. This is the default. If the batch saves no note, the outcome is available in **Recent results**.
+- **Separate report note** saves the report beside the generated notes. If no result has a note path, look in the vault root.

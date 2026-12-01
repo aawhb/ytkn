@@ -34,4 +34,6 @@ Do not include API keys, vault contents, or private transcripts in public issues
 
 ## Privacy Notes
 
-YT Knowledge Notes stores provider API keys through Obsidian SecretStorage. The plugin `data.json` file stores only per-provider secret IDs. The plugin does not proxy requests through a server or collect telemetry.
+YT Knowledge Notes requests source details and captions directly from YouTube. When you request AI output, the plugin sends transcript text, source details, and your instructions directly to the selected model provider. If a request falls back to a model from another provider, that provider also receives the input for that request. The plugin collects no telemetry.
+
+Obsidian SecretStorage holds provider API keys. The plugin’s `data.json` stores the selected secret IDs alongside provider, model, and output settings.

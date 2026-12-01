@@ -1,3 +1,3 @@
-# Template guide moved
+# Note templates
 
-Built-in templates, custom instructions, and optional AI sections are documented under [Shape AI-assisted notes](usage.md#shape-ai-assisted-notes).
+[Compare the six built-in templates](usage.md#built-in-templates), [write custom instructions](usage.md#custom-instructions), or [choose optional AI sections](usage.md#optional-ai-sections).

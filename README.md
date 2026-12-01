@@ -1,76 +1,49 @@
-<p align="center">
-  <img src="docs/assets/ytkn-logo.svg" width="96" height="96" alt="YT Knowledge Notes logo">
-</p>
+# YT Knowledge Notes
 
-<h1 align="center">YT Knowledge Notes</h1>
+**Turn YouTube videos, playlists, and channels into Obsidian notes.**
 
-[![Quality](https://github.com/aawhb/ytkn/actions/workflows/quality.yml/badge.svg)](https://github.com/aawhb/ytkn/actions/workflows/quality.yml)
-[![CodeQL](https://github.com/aawhb/ytkn/actions/workflows/codeql.yml/badge.svg)](https://github.com/aawhb/ytkn/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/aawhb/ytkn/badge)](https://scorecard.dev/viewer/?uri=github.com/aawhb/ytkn)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+Paste one link or import several at once. Create one Markdown note per video or combine a collection into a single note. Use local or hosted AI models to turn the same transcript into study questions, a research dossier, or a note shaped by your own instructions.
 
-YT Knowledge Notes turns YouTube videos, playlists, and channels into organized Markdown notes in Obsidian. Use it for a clean transcript and source record, an AI-assisted knowledge note, or both.
+![A channel import creates five Obsidian notes, then the same video is shown as study notes, a research dossier, and a mind map.](docs/assets/demo.gif)
 
-## What you can create
+*Source videos and captions courtesy of [NASA Goddard](https://www.youtube.com/@NASAGoddard).*
 
-- Source notes with video details and a readable or timestamped transcript
-- AI-assisted notes for studying, research, implementation, or general reference
-- Optional TL;DR callouts, Mermaid mind maps, and memorable quotes
-- One note per video or one combined note for a playlist or channel selection
-- Multiple notes from a queued batch of URLs
-- Optional opening of the first generated Folder note in a new tab
-
-AI is optional. Transcript and metadata notes do not require an API key.
+- **Scope a channel import.** Choose videos, Shorts, or completed stream replays. Set a limit per type or bring in everything available.
+- **Choose what each note keeps.** Embed a playable video or thumbnail, apply tags, and choose properties such as channel, upload date, and duration.
+- **Jump back to the source.** Read available captions in your note. Select a linked timestamp to open that passage on YouTube.
+- **Check a bulk import.** The run report shows which videos became notes, where the notes were saved, and why any videos were skipped or failed.
+- **Choose how AI runs.** Set your preferred model and fallback order. Change the order for an individual submission when needed. Captions and source details work without an AI model or API key.
+- **Shape the AI output.** Choose a template or write custom instructions. Add a TL;DR, a mind map, or memorable quotes independently of the note body.
 
 ## Install
 
-YT Knowledge Notes requires Obsidian `1.13.1` or newer.
+In Obsidian, open **Settings → Community plugins → Browse**, find **YT Knowledge Notes**, and select **Install**, then **Enable**. The plugin works on desktop and mobile with Obsidian 1.13.1 or newer. [Community plugin listing](https://community.obsidian.md/plugins/ytkn) · [BRAT or manual installation](docs/getting-started.md#other-installation-methods)
 
-### Community Plugins
+## Import your first playlist
 
-1. Open **Settings → Community plugins** in Obsidian.
-2. Search for **YT Knowledge Notes**.
-3. Select **Install**, then **Enable**.
+1. Run **YT Knowledge Notes: Generate** from the command palette and paste a playlist link.
+2. Turn **AI** off, set **Output destination** to **Folder**, and enter a folder name such as `Video notes`.
+3. Choose **One note per video** under **Playlist and channel output**. Set **Transcript in note** to **Timestamped** and select **Generate**.
+4. Open a note in that folder and expand **Transcript**.
 
-### BRAT
+To import a channel, paste its link, choose the content types, and use **Items per selected type** to limit the import or select **All available**. [Channel options](docs/usage.md#generate-notes-from-channels) · [Try a single video or compare AI templates](docs/getting-started.md)
 
-Install and enable BRAT, then add `aawhb/ytkn` as a beta plugin. See [Getting started](docs/getting-started.md#install-with-brat) for the full steps.
+## Documentation
 
-For a manual installation from a release, see [Install manually](docs/getting-started.md#install-manually).
-
-## Create your first note
-
-1. Open the Obsidian command palette and run **YT Knowledge Notes: Generate**.
-2. Paste a YouTube video, playlist, or channel URL.
-3. If you have not configured an AI model, turn **AI** off.
-4. Choose where the note should go and how the transcript should appear.
-5. Select **Generate**.
-
-For a guided first run, including optional AI setup, see [Getting started](docs/getting-started.md).
-
-## User guide
-
-- [Getting started](docs/getting-started.md): install the plugin and create your first note
-- [Using YT Knowledge Notes](docs/usage.md): choose note content, destinations, templates, playlists, queue behavior, and reports
-- [AI providers and local models](docs/providers.md): connect OpenAI, Anthropic, Gemini, Ollama, or another compatible service
-- [Troubleshooting](docs/troubleshooting.md): solve common transcript, provider, playlist, and output problems
+- [Choose note content, destinations, and batch options](docs/usage.md)
+- [Connect an AI provider or local model](docs/providers.md)
+- [Troubleshoot captions, missing notes, and failed runs](docs/troubleshooting.md)
 
 ## Privacy
 
-- The plugin does not collect telemetry.
-- YouTube requests go directly from Obsidian to YouTube.
-- AI requests go directly from Obsidian to the provider or local server you configure. They include transcript content, your instructions, and the prompt context needed to create the selected note body and add-ons.
-- API keys are stored through Obsidian SecretStorage. The plugin stores only the selected secret IDs.
-- AI content can be inaccurate. Review generated notes when accuracy matters.
-
-See [SECURITY.md](SECURITY.md) for security reporting and more information about data handling.
+The plugin fetches captions and source details directly from YouTube. When you request AI content, transcript text, source details, and your instructions go to the local server or hosted provider you select. The plugin collects no telemetry. [Privacy and security](SECURITY.md#privacy-notes)
 
 ## Help and feedback
 
-- [Report a bug](https://github.com/aawhb/ytkn/issues/new?template=bug_report.yml)
-- [Request a feature](https://github.com/aawhb/ytkn/issues/new?template=feature_request.yml)
-- [Contribute to the plugin](CONTRIBUTING.md)
+[Report a bug](https://github.com/aawhb/ytkn/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/aawhb/ytkn/issues/new?template=feature_request.yml) · [Contribute](CONTRIBUTING.md)
+
+[Quality checks](https://github.com/aawhb/ytkn/actions/workflows/quality.yml) · [CodeQL](https://github.com/aawhb/ytkn/actions/workflows/codeql.yml) · [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/aawhb/ytkn)
 
 ## License
 
-GNU GPL v3 or later. See [LICENSE](LICENSE).
+[GNU GPL v3 or later](LICENSE).
