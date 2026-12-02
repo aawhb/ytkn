@@ -41,18 +41,23 @@
 	"homepage": "https://github.com/aawhb/ytkn#readme",
 	"devDependencies": {
 		"@types/node": "^24.13.3",
-		"@vitest/coverage-v8": "^4.1.10",
+		"@vitest/coverage-v8": "^4.1.12",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.8.1",
-		"eslint-plugin-obsidianmd": "^0.4.1",
-		"fast-check": "^4.9.0",
-		"jsdom": "^29.1.1",
-		"obsidian": "^1.13.1",
+		"eslint": "^10.16.0",
+		"eslint-plugin-obsidianmd": "^0.6.0",
+		"fast-check": "^4.10.2",
+		"jsdom": "^31.0.1",
+		"obsidian": "^1.14.4",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.67.0",
-		"vitest": "^4.1.10"
+		"typescript-eslint": "^8.74.0",
+		"vitest": "^4.1.12"
 	},
 	"dependencies": {
 		"html-entities": "^2.6.0"
+	},
+	"overrides": {
+		"eslint-plugin-n@17.10.3": {
+			"minimatch": "^11.0.8"
+		}
 	}
 }
