@@ -189,7 +189,7 @@ class ProviderSettingsPage extends SettingPage {
 				.addComponent((element) => new SecretComponent(this.context.app, element)
 					.setValue(provider.apiKeySecretId ?? '')
 					.onChange((value) => {
-						void this.context.manager.updateProviderSecret(this.currentName, value)
+						void this.context.manager.updateProviderSecret(this.currentName, value ?? '')
 							.then(refreshReadiness);
 					}));
 		});

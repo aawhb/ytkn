@@ -72,7 +72,7 @@ export class ProviderFormModal extends Modal {
 				: 'Select the Obsidian secret containing this provider API key. You can finish this later.')
 			.addComponent((element) => new SecretComponent(this.app, element)
 				.setValue(this.apiKeySecretId)
-				.onChange((value) => (this.apiKeySecretId = value)));
+				.onChange((value) => (this.apiKeySecretId = value ?? '')));
 
 		if (compatible) {
 			new Setting(this.contentEl)
